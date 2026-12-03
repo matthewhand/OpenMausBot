@@ -448,7 +448,7 @@ async function inspectTar(path: string): Promise<Map<string, { type: string; siz
   const names = new Set<string>();
   let bytes = 0;
   let problem = "";
-  await tar.t({ file: path, strict: true, onReadEntry(entry) {
+  await tar.t({ file: path, strict: true, onEntry(entry) {
     const name = entry.type === "Directory" ? entry.path.replace(/\/$/, "") : entry.path;
     const expectedRoot = name === "manifest.json" || name === "data" || name.startsWith("data/");
     // ReadEntry normalizes backslashes on Windows; inspect the raw header too
